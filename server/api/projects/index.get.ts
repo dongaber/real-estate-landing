@@ -3,7 +3,9 @@ import { projects } from '~~/server/db/schema';
 import { publicationListQuery } from '~~/server/db/validation';
 
 export default defineEventHandler((event) => {
-  const { status } = getValidatedQueryParams(event, publicationListQuery);
+  const query = getValidatedQueryParams(event, publicationListQuery);
+  // Без входа доступны только опубликованные
+  const status = event.context.user ? query.status : 'published';
 
   return useDb()
     .select()

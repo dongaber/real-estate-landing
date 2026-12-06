@@ -42,6 +42,14 @@ const leadFields = {
 };
 
 export const leadInsertSchema = createInsertSchema(leads, leadFields).omit(system);
+export const leadPublicInsertSchema = leadInsertSchema.pick({
+  name: true,
+  phone: true,
+  email: true,
+  message: true,
+  projectId: true,
+  source: true,
+});
 export const leadUpdateSchema = createUpdateSchema(leads, leadFields)
   .omit(system)
   .refine(nonEmpty, nonEmptyMessage);

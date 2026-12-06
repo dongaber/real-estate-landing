@@ -4,5 +4,12 @@ import { posts } from '~~/server/db/schema';
 export default defineEventHandler((event) => {
   const id = getIdParam(event);
 
-  return assertFound(useDb().select().from(posts).where(eq(posts.id, id)).get());
+  const row = assertFound(useDb().select().from(posts).where(eq(posts.id, id)).get());
+
+  // Без входа доступны только опубликованные
+  if (!event.context.user && row.status !== 'published') {
+    throw createError({ statusCode: 404, statusMessage: 'Not Found' });
+  }
+
+  return row;
 });

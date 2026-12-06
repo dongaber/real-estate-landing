@@ -1,4 +1,3 @@
-// Заглушка: текущий пользователь
-export default defineEventHandler(() => {
-  return { user: null };
+export default defineEventHandler((event) => {
+  return { user: event.context.user ?? null };
 });

@@ -1,6 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/a11y', '@nuxt/hints', '@nuxt/image', '@nuxt/eslint', '@nuxt/fonts'],
+  modules: [
+    '@nuxt/a11y',
+    '@nuxt/hints',
+    '@nuxt/image',
+    '@nuxt/eslint',
+    '@nuxt/fonts',
+    'nuxt-auth-utils',
+  ],
 
   devtools: { enabled: true },
 
@@ -15,6 +22,14 @@ export default defineNuxtConfig({
   // Переопределяется через переменные окружения NUXT_*
   runtimeConfig: {
     databaseUrl: '.data/db.sqlite',
+    // Первый администратор: создаётся при старте, если в базе нет пользователей
+    admin: {
+      login: '',
+      password: '',
+    },
+    session: {
+      maxAge: 60 * 60 * 24 * 7, // 7 дней
+    },
   },
 
   compatibilityDate: '2025-07-15',
