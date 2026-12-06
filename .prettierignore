@@ -1,0 +1,9 @@
+.output
+.nuxt
+.data
+.nitro
+.cache
+dist
+node_modules
+bun.lock
+public
