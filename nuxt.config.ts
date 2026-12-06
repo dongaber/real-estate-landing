@@ -12,6 +12,11 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Переопределяется через переменные окружения NUXT_*
+  runtimeConfig: {
+    databaseUrl: '.data/db.sqlite',
+  },
+
   compatibilityDate: '2025-07-15',
 
   // Проверка доступности (axe-core), работает только в dev
