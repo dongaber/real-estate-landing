@@ -1,6 +1,8 @@
-// Заглушка: проекты, получение по id
-export default defineEventHandler((event) => {
-  const id = getRouterParam(event, 'id');
+import { eq } from 'drizzle-orm';
+import { projects } from '~~/server/db/schema';
 
-  return { id };
+export default defineEventHandler((event) => {
+  const id = getIdParam(event);
+
+  return assertFound(useDb().select().from(projects).where(eq(projects.id, id)).get());
 });

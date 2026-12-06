@@ -1,6 +1,8 @@
-// Заглушка: настройки, получение по key
-export default defineEventHandler((event) => {
-  const key = getRouterParam(event, 'key');
+import { eq } from 'drizzle-orm';
+import { settings } from '~~/server/db/schema';
 
-  return { key };
+export default defineEventHandler((event) => {
+  const key = getRouterParam(event, 'key', { decode: true })!;
+
+  return assertFound(useDb().select().from(settings).where(eq(settings.key, key)).get());
 });
